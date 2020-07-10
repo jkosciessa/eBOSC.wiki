@@ -1,6 +1,6 @@
 ## Description
 
-eBOSC is a tool to detect the occurrence of rhythms in continuous signals (i.e., at the single trial level). It uses a static aperiodic ‘background’ spectrum as the basis to define a ‘power threshold’ that continuous signals have to exceed in order to qualify as ‘rhythmic’. An additional ‘duration threshold’ can be set up in advance, or rhythmic episodes can be filtered by duration following detection.
+eBOSC is a toolbox (or rather a set of scripts) that can be used to detect the occurrence of rhythms in continuous signals (i.e., at the single trial level). It uses a static aperiodic ‘background’ spectrum as the basis to define a ‘power threshold’ that continuous signals have to exceed in order to qualify as ‘rhythmic’. An additional ‘duration threshold’ can be set up in advance, or rhythmic episodes can be filtered by duration following detection.
 
 [[/images/F1.png]]
 

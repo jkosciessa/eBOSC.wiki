@@ -11,25 +11,32 @@
 
 First Header | Second Header
 ------------ | -------------
-cfg.eBOSC.F | description
-cfg.eBOSC.wavenumber | description
-cfg.eBOSC.ncyc | description
-cfg.eBOSC.percentile | description
-cfg.eBOSC.fsample | description
-cfg.eBOSC.WLpadding | description
-cfg.eBOSC.detectedPad | description
-cfg.eBOSC.trialPad | description
-cfg.eBOSC.BGpad | description
-cfg.eBOSC.fstp | description
-cfg.eBOSC.freqRemoval | description
-cfg.eBOSC.BiasVersion | description
-cfg.eBOSC.BiasCorrection | description
-cfg.eBOSC.method | description
-cfg.eBOSC.edgeOnly | description
-cfg.eBOSC.effSignal | description
-cfg.eBOSC.LowFreqExcludeBG | description
-cfg.eBOSC.HighFreqExcludeBG | description
-cfg.eBOSC.waveseg | description
+cfg.eBOSC.F | to-be-sampled frequencies
+cfg.eBOSC.wavenumber | wavelet family parameter
+cfg.eBOSC.fsample | sampling frequency of input data
+
+The following entries concern the power and duration thresholds that are applied to detect the presence of a rhythm in time.
+
+cfg.eBOSC.threshold.excludePeak | lower and upper bound of frequencies to be excluded during background fit (Hz)
+cfg.eBOSC.threshold.duration | vector of duration thresholds at each frequency
+cfg.eBOSC.threshold.percentile | percentile of background fit for power threshold
+
+The following entries concern signal padding to exclude edge artifacts and allow for the duration threshold.
+All padding is applied prior and after the signal of interest.
+Note that this is important for the calculation. Input data should be exactly padded according to the entries below such that after padding removal, only signal of interest remains.
+
+cfg.eBOSC.pad.tfr_s | padding following wavelet transform to avoid edge artifacts in seconds
+cfg.eBOSC.pad.detection_s | padding following rhythm detection in seconds
+cfg.eBOSC.pad.total_s | complete padding (WL + shoulder)
+cfg.eBOSC.pad.background_s = | padding of segments for background; default: same as used for TFR
+
+The following entries describe options for post-processing.  If cfg.eBOSC.postproc.use is set to no, all other entries are irrelevant.
+These options mainly attempt to reduce temporal smearing due to the wavelet, although they should be used with care and with sanity checks (e.g., visual inspection of detection results).
+
+cfg.eBOSC.postproc.use | Post-processing of rhythmic eBOSC.episodes, i.e., wavelet 'deconvolution' (default = 'no')
+cfg.eBOSC.postproc.method | Deconvolution method (default = 'MaxBias', FWHM: 'FWHM')
+cfg.eBOSC.postproc.edgeOnly | Deconvolution only at on- and offsets of eBOSC.episodes? (default = 'yes')
+cfg.eBOSC.postproc.effSignal | Amplitude deconvolution on whole signal or signal above power threshold? (default = 'PT')
 
 
 ## 3. Top-down walkthrough
