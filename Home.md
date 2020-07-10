@@ -6,7 +6,7 @@ eBOSC is a tool to detect the occurrence of rhythms in continuous signals (i.e.,
 
 ## Tutorial
 
-[coming soon ...]
+You can find an introductory [tutorial here!](Tutorial.md)
 
 ## References
 
