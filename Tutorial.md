@@ -9,28 +9,41 @@
 
 ## 2. Input parameters
 
-cfg.eBOSC.F
-cfg.eBOSC.wavenumber
-cfg.eBOSC.ncyc
-cfg.eBOSC.percentile
-cfg.eBOSC.fsample
-cfg.eBOSC.WLpadding
-cfg.eBOSC.detectedPad
-cfg.eBOSC.trialPad
-cfg.eBOSC.BGpad
-cfg.eBOSC.fstp
-cfg.eBOSC.freqRemoval
-cfg.eBOSC.BiasVersion
-cfg.eBOSC.BiasCorrection
-cfg.eBOSC.method
-cfg.eBOSC.edgeOnly
-cfg.eBOSC.effSignal
-cfg.eBOSC.LowFreqExcludeBG
-cfg.eBOSC.HighFreqExcludeBG
-cfg.eBOSC.waveseg
+First Header | Second Header
+------------ | -------------
+cfg.eBOSC.F | description
+cfg.eBOSC.wavenumber | description
+cfg.eBOSC.ncyc | description
+cfg.eBOSC.percentile | description
+cfg.eBOSC.fsample | description
+cfg.eBOSC.WLpadding | description
+cfg.eBOSC.detectedPad | description
+cfg.eBOSC.trialPad | description
+cfg.eBOSC.BGpad | description
+cfg.eBOSC.fstp | description
+cfg.eBOSC.freqRemoval | description
+cfg.eBOSC.BiasVersion | description
+cfg.eBOSC.BiasCorrection | description
+cfg.eBOSC.method | description
+cfg.eBOSC.edgeOnly | description
+cfg.eBOSC.effSignal | description
+cfg.eBOSC.LowFreqExcludeBG | description
+cfg.eBOSC.HighFreqExcludeBG | description
+cfg.eBOSC.waveseg | description
 
 
-## 3. What is the ideal implementation for my goals:
+## 3. Top-down walkthrough
+
+The code roughly entails XX steps:
+
+1. Define static background, derive power threshold and (optional) duration threshold
+2. Apply thresholds on continuous signals --> binary 'detected' matrix
+3. (Optional) continuous episode creation via post-processing of detected matrix
+4. (Optional) refinement of continuous episodes
+
+Step 3 is required to produce a table of individual rhythmic episodes.
+
+## 4. What is the ideal implementation for my goals:
 
 eBOSC allows for multiple implementation streams, depending on the required fidelity of output and efficiency. Here is a quick overview on common use cases.
 
@@ -53,3 +66,11 @@ eBOSC allows for multiple implementation streams, depending on the required fide
   * MaxBias
     * Slow, simulation-based, better performance in simulations
   * In general, these post-processing choices should be sanity-checked and should be considered as in-development. 
+
+## 5. Detailed walkthrough
+
+```
+% get rhythmic episodes
+eBOSC.episodes = [];
+[detected_ep,eBOSC.episodes] = eBOSC_episode_create(TFR_,eBOSC, cfg);
+```
