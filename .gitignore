@@ -1,0 +1,13 @@
+*
+!*.*
+!*/
+**/NoiseTools
+**/fieldtrip
+*.m~
+*.xlsx
+*.mat
+*.png
+*.txt
+*.csv
+.DS_Store
+._*
