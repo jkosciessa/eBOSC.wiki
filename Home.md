@@ -10,7 +10,7 @@ You can find an introductory [tutorial here!](Tutorial.md)
 
 ## References
 
-The principles are described in more detail in Kosciessa et al. (2020), where the eBOSC code is also benchmarked.
+The principles are described in more detail in [Kosciessa et al. (2020)](https://www.sciencedirect.com/science/article/pii/S105381191930922X), where the eBOSC code is also benchmarked.
 
 Kosciessa, J. Q., Grandy, T. H., Garrett, D. D., & Werkle-Bergner, M. (2020). Single-trial characterization of neural rhythms: Potential and challenges. NeuroImage, 206, 116331. doi:10.1016/j.neuroimage.2019.116331
 
