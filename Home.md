@@ -2,7 +2,7 @@
 
 ## Description
 
-Rhythmic patterns in neural time series provide a window on the neural dynamics that shape perception, cognition and action, and therefore are a major signal of interest in the cognitive, computational and systems neurosciences. However, typical descriptions of rhythmicity lack detail, e.g., failing to indicate when and for how long rhythms occur. Such lack of detail becomes problematic in the face of non-stationarities in rhythmic engagement, i.e., when the presence of rhythms varies over time. To overcome resulting pitfalls, there is a need for methods that identify the occurence of non-stationary rhythmic periods in a systematic manner.
+Rhythmic patterns in neural time series provide a window on the neural dynamics that shape perception, cognition and action, and therefore are a major signal of interest in the cognitive, computational and systems neurosciences. However, typical descriptions of rhythmicity lack detail, e.g., failing to indicate when and for how long rhythms occur. Such lack of detail becomes problematic in the face of non-stationarities in rhythmic engagement, i.e., when the presence of rhythms varies over time. To overcome resulting [pitfalls](Pitfalls), there is a need for methods that identify the occurence of non-stationary rhythmic periods in a systematic manner.
 
 [[/images/F1.png]]
 
@@ -20,7 +20,7 @@ You can find an introductory [tutorial here!](Tutorial)
 
 ## Legacy information
 
-If you have been using a previous version, check some [legacy information](Legacy) on what has changed.
+The code base is always subject to change, but older versions can be accessed by checking out previous commits. If you have been using a previous version, major changes relating to I/O are tracked in the [legacy information](Legacy).
 
 ## References
 
