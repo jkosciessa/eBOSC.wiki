@@ -8,7 +8,11 @@ eBOSC is a toolbox (or rather a set of scripts) that can be used to detect the o
 
 ## Tutorial
 
-You can find an introductory [tutorial here!](Tutorial.md)
+You can find an introductory [tutorial here!](./Tutorial.md)
+
+## Tutorial
+
+If you have been using a previous version, check some [legacy information] (Legacy.md) on what has changed.
 
 ## References
 
