@@ -6,7 +6,7 @@ If rhythms are not constantly present, average power (or amplitude) estimates re
 
 [[/images/Pitfall_1.png]]
 
-See also Fransen et al. (2015), van Ede et al. (2018), Quinn et al. (2019), van Ede]. Reproduced with permission from Kosciessa et al. (2020).
+See also Fransen et al. (2015), van Ede et al. (2018), Quinn et al. (2019). Reproduced with permission from Kosciessa et al. (2020).
 
 ## Sustained and transient representations in average data
 
