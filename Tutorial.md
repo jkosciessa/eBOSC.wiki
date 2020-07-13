@@ -161,6 +161,12 @@ detected = eBOSC_episode_sparsefreq(cfg, detected, TFR);
 
 3. (Optional) eBOSC provides the choice of either of two post-processing steps on these individual episodes. The main idea here is to try and alleviate the impact of the wavelet smooting on the time-frequency estimates(i.e., intrinsic time-frequency tradeoff) on especially the on- and offset estimates of the episodes. Two choices are available via the parameter cfg.eBOSC.postproc.method: (a) FWHM; this choice calcualtes the full-width-at-half-maximum of the wavelet at each power value of the episode, and checks whether the empirical power values can simply be explained by the extension of the wavelet; and (b) the 'MaxBias' method, that simulated the empirical smoothing produced by the wavelet on adjacent time points. Both options can be run on the entire episode, or only on the edges via the parameter cfg.eBOSC.postproc.edgeOnly. Setting this parameter to yes is advised if longer episodes (esp. of low rhythmic SNR) are otherwise broken up into a lot of short episodes, that may even fall under the duration threshold. A final parameter, cfg.eBOSC.postproc.effSignal, defined whether the 'bias' computation is based on the 'raw' power estimates, or only the part that falls above the power threshold. 
 
+For Steps 1-3 see the following Figure, reproduced with permission from Kosciessa et al. (2020): 
+
+[[/images/Kosciessa_S1.png]]
+
+Panels C-D indicate the spectral sparsification and creation of continuous episodes (Steps 2-3). Panels E-F illustrate the post-processing in Step 3.
+
 4. Finally, the next function accounts for the bilateral padding that is used for detecting rhythms (see padding removal for 'detected' matrix above), now in the domain of rhythmic episodes.
 
 ```
@@ -188,7 +194,7 @@ SNRMean | mean SNR of episode
 
 Currently, the code is designed to save as much information as possible directly within episodes. If this is too memory intensive, users may wish to delete select output fields before saving, as especially the cells in the table can take up a lot of memory if many episodes are detected.
 
-With this, we conclude a quick tutorial on how rhyhtmic signals can be detected using the functions provided in the eBOSC toolbox. We hope that you could successfully follow threough. If there are any bugs in the code, feature requests etc. feel free to open up an issue on the GitHub page.
+With this, we conclude a quick tutorial on how rhythmic signals can be detected using the functions provided in the eBOSC toolbox. We hope that you could successfully follow threough. If there are any bugs in the code, feature requests etc. feel free to open up an issue on the GitHub page.
 
 ## 5. What implementation do I need?
 
