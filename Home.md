@@ -1,4 +1,4 @@
-[/images/RhythmDetectionLogo.jpeg]
+[[/images/RhythmDetectionLogo.jpeg]]
 
 ## Description
 
