@@ -17,7 +17,6 @@ cfg.eBOSC.F | to-be-sampled frequencies
 cfg.eBOSC.wavenumber | wavelet family parameter
 cfg.eBOSC.fsample | sampling frequency of input data
 
-
 ### Threshold parameters
 
 The following entries concern the power and duration thresholds that are applied to detect the presence of a rhythm in time.
@@ -99,7 +98,9 @@ Next, we perform a robust linear fit of the background. To reduce the bias of an
 ```
 
 Running this produces some summary outputs, as well as the static power threshold and duration threshold (even if that is set to zero) at each frequency.
-At this point, it makes sense to visually assess the fit. For an example fit in the empirical example, see [FigureXX].
+At this point, it makes sense to visually assess the fit. Here is an example fit in the empirical example.
+
+[[/images/RhythmDetectionExampleFit.png]]
 
 ### Step 3: detect rhythms and calculate Pepisode
 
@@ -133,7 +134,9 @@ The original Pepisode index, described by Caplan et al. is now simply the averag
 eBOSC.pepisode(indTrial,:) = mean(curDetected,2);
 ```
 
-At this point, it also makes sense to sanity-check the detected segments, to see whether somethign is off.
+At this point, it also makes sense to sanity-check the detected segments, to see whether something is off. Here is how an example trace looks like in the current example.
+
+[[/images/RhythmDetectionExampleTrace.png]]
 
 ### Step 4 (optional): create table of separate rhythmic episodes
 
@@ -211,10 +214,3 @@ eBOSC allows for multiple implementation streams, depending on the required fide
   * MaxBias
     * Slow, simulation-based, better performance in simulations
   * In general, these post-processing choices should be sanity-checked and should be considered as in-development. 
-
-
-## 6. Open issues and suggestions
-
-There is no unfied loop across trials and/or channels yet.
-
-As esp. episode creation can be ressource intensive, dimensionality reduction of inputs (e.g., via ICA) can be beneficial.
