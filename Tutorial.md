@@ -5,9 +5,20 @@
 * Apply some extended preprocessing (optional)
 * Explain parameters and choices
 * Practical guide on example output, including sanity checks
-* Look at resulting outputs and discuss its characterisation
 
-## 2. Input parameters
+## 2. Top-down walkthrough
+
+The code roughly entails 5 steps:
+
+1. Time-to-frequency domain transform (wavelet-based)
+2. Define static background, derive power threshold and (optional) duration threshold
+3. Apply thresholds on continuous signals --> binary 'detected' matrix
+4. (Optional) continuous episode creation via post-processing of detected matrix
+5. (Optional) refinement of continuous episodes
+
+Step 4 is required to produce a table of individual rhythmic episodes.
+
+## 3. Input parameters
 
 ### General parameters
 
@@ -55,18 +66,6 @@ cfg.eBOSC.postproc.method | Deconvolution method (default = 'MaxBias', FWHM: 'FW
 cfg.eBOSC.postproc.edgeOnly | Deconvolution only at on- and offsets of eBOSC.episodes? (default = 'yes')
 cfg.eBOSC.postproc.effSignal | Amplitude deconvolution on whole signal or signal above power threshold? (default = 'PT')
 
-
-## 3. Top-down walkthrough
-
-The code roughly entails 5 steps:
-
-1. Time-to-frequency domain transform (wavelet-based)
-2. Define static background, derive power threshold and (optional) duration threshold
-3. Apply thresholds on continuous signals --> binary 'detected' matrix
-4. (Optional) continuous episode creation via post-processing of detected matrix
-5. (Optional) refinement of continuous episodes
-
-Step 4 is required to produce a table of individual rhythmic episodes.
 
 ## 4. Detailed walkthrough
 

@@ -1,6 +1,6 @@
 ## Legacy Considerations
 
-The new version of the code features some changes from the previous release (v0.6).
+The new version of the code features some changes from the previous release (v0.9).
 
 The previous episode output contained a subset of the information now contained in the tables. 
 
