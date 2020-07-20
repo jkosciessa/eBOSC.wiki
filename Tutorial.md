@@ -1,14 +1,16 @@
 ## 1. Introduction
 
-* We are going to start with one minimally preprocessed dataset
-  * Test dataset: single eyes closed resting state dataset from 1 young adult (randomly chosen)
-* Apply some extended preprocessing (optional)
-* Explain parameters and choices
-* Practical guide on example output, including sanity checks
+The following tutorial provides an overview of the major steps of the eBOSC code.
+There are two files in the eBOSC repository that you can use to get an impression of the workings of the code.
+
+* eBOSC_example_empirical: 1 unsystematic eyes closed resting state dataset from a young adult
+* eBOSC_example_simulation: pink noise with systematic additions of 10 Hz rhythms of varying duration and amplitude
+
+The tutorial has been written with the empirical example in mind, but the major steps of the eBOSC code remain the same (and are contained in the eBOSC_wrapper function).
 
 ## 2. Top-down walkthrough
 
-The code roughly entails 5 steps:
+The eBOSC code roughly entails 5 steps:
 
 1. Time-to-frequency domain transform (wavelet-based)
 2. Define static background, derive power threshold and (optional) duration threshold
