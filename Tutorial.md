@@ -6,7 +6,7 @@ There are two files in the eBOSC repository that you can use to get an impressio
 * eBOSC_example_empirical: 1 unsystematic eyes closed resting state dataset from a young adult
 * eBOSC_example_simulation: pink noise with systematic additions of 10 Hz rhythms of varying duration and amplitude
 
-The tutorial has been written with the empirical example in mind, but the major steps of the eBOSC code remain the same (and are contained in the eBOSC_wrapper function).
+The tutorial has been written with the empirical example in mind, but the major steps of the eBOSC code remain the same (and are contained in the eBOSC_wrapper function) and are the focus here. Specifics of the example code can be found in the comments of the example scripts.
 
 ## 2. Top-down walkthrough
 
@@ -53,7 +53,7 @@ Parameter | Description
 cfg.eBOSC.pad.tfr_s | padding following wavelet transform to avoid edge artifacts in seconds
 cfg.eBOSC.pad.detection_s | padding following rhythm detection in seconds
 cfg.eBOSC.pad.total_s | complete padding (WL + shoulder)
-cfg.eBOSC.pad.background_s = | padding of segments for background; default: same as used for TFR
+cfg.eBOSC.pad.background_s | padding of segments for background; default: same as used for TFR
 
 
 ### Post-processing parameters
@@ -75,16 +75,12 @@ The following section provides a breakdown of the individual steps involved in r
 
 ### Step 1: time-frequency wavelet decomposition for whole signal to prepare background fit
 
-After defining the parameters, we first perfom a waveelt perform of all individual trials, which will be (a) used for the background fit and (b) for detecting rhythms from a single trial.
+After defining the parameters, we first perfom a wavelet transform of all individual trials, which will be (a) used for the background fit and (b) for detecting rhythms from a single trial.
 
 ```
 TFR = [];
 for indTrial = 1:eBOSC.Ntrial
-    % get data
-    tmp_dat = data.trial{indTrial}(e,:);
-    % wavelet transform (NOTE: no check to avoid spectral leakage);
-    % apply correction factor
-    TFR.trial{indTrial} = BOSC_tf(tmp_dat,cfg.eBOSC.F,cfg.eBOSC.fsample,cfg.eBOSC.wavenumber);
+    TFR.trial{indTrial} = BOSC_tf(data.trial{indTrial}(e,:),cfg.eBOSC.F,cfg.eBOSC.fsample,cfg.eBOSC.wavenumber);
     clear tmp_dat
 end; clear indTrial
 ```
