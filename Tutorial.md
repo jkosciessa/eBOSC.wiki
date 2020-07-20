@@ -36,7 +36,7 @@ The following entries concern the power and duration thresholds that are applied
 
 Parameter | Description
 ------------ | -------------
-cfg.eBOSC.threshold.excludePeak | lower and upper bound of frequencies to be excluded during background fit (Hz)
+cfg.eBOSC.threshold.excludePeak | lower and upper bound of frequencies to be excluded during background fit (Hz); multiple ranges can be encoded as separate rows
 cfg.eBOSC.threshold.duration | vector of duration thresholds at each frequency
 cfg.eBOSC.threshold.percentile | percentile of background fit for power threshold
 
