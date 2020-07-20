@@ -12,7 +12,7 @@ eBOSC (extended Better OSCillation detection) is a toolbox (or a set of scripts)
 
 The identification of rhythmic episodes provides a tool to subsequently investigate the characteristics of rhythmic periods, e.g. w.r.t. their timing, duration and magnitude. 
 
-[[/images/F3.png]] Left: Separation of alpha-frequency episodes > 3 cycles (top) and < 3 cycles (bottom). Right: "Boosting" of rhythmic spectra due to removal of aperiodic contributions in time. Figure adapted with permission from Kosciessa et al. (2020). 
+[[/images/F3.png]] The above image shows some example applications. Left: By separating alpha-frequency episodes > 3 cycles (top) and < 3 cycles (bottom), eBOSC can separate more sustained from transient spectral events in empirical data. Right: By specifically rhythmic episodes, rhythmic spectra can be 'boosted' due to removal of aperiodic contributions in time. Figure adapted with permission from Kosciessa et al. (2020). 
 
 ## Tutorial
 
